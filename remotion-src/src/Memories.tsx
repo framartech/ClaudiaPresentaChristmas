@@ -13,10 +13,10 @@ const c = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const BgMesh: React.FC = () => {
   const f = useCurrentFrame();
   const a = Math.sin(f / 40) * 8, b = Math.cos(f / 55) * 10;
-  return <AbsoluteFill style={{background: `radial-gradient(ellipse at ${30 + a}% ${20 + b}%, ${T.aurora2}55, transparent 55%), radial-gradient(ellipse at ${70 - b}% ${40 + a}%, ${T.aurora}44, transparent 50%), linear-gradient(180deg, ${T.night}, ${T.deep})`}} />;
+  return <AbsoluteFill style={{background: `radial-gradient(ellipse at ${30 + a}% ${20 + b}%, #C9B8FF99, transparent 55%), radial-gradient(ellipse at ${70 - b}% ${40 + a}%, #9CF2D3AA, transparent 50%), linear-gradient(180deg, #EAF4FF, #B9D4F2)`}} />;
 };
-const Grade: React.FC = () => <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(11,16,38,0.35), rgba(11,16,38,0) 35%, rgba(11,16,38,0.75))', mixBlendMode: 'multiply'}} />;
-const Vignette: React.FC = () => <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55))'}} />;
+const Grade: React.FC = () => <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(11,16,38,0.15), rgba(11,16,38,0) 35%, rgba(11,16,38,0.6))', mixBlendMode: 'multiply'}} />;
+const Vignette: React.FC = () => <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, transparent 55%, rgba(30,42,85,0.25))'}} />;
 const Grain: React.FC = () => {
   const f = useCurrentFrame();
   return <AbsoluteFill style={{opacity: 0.08, mixBlendMode: 'overlay', backgroundImage: `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence baseFrequency='0.9' seed='${f % 7}'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")`}} />;
@@ -26,7 +26,7 @@ const Snow: React.FC = () => {
   return <AbsoluteFill>{Array.from({length: 40}).map((_, i) => {
     const x = random('x' + i) * 1080, sp = 1 + random('s' + i) * 2.2, r = 2 + random('r' + i) * 4;
     const y = ((random('y' + i) * 1350 + f * sp) % 1400) - 30;
-    return <div key={i} style={{position: 'absolute', left: x + Math.sin((f + i * 20) / 25) * 14, top: y, width: r, height: r, borderRadius: '50%', background: '#fff', opacity: 0.7}} />;
+    return <div key={i} style={{position: 'absolute', left: x + Math.sin((f + i * 20) / 25) * 14, top: y, width: r, height: r, borderRadius: '50%', background: '#fff', border: '1px solid #8FAAD8', opacity: 0.95}} />;
   })}</AbsoluteFill>;
 };
 
@@ -41,7 +41,7 @@ const Words: React.FC<{text: string; size: number; font: string; color: string; 
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
   return <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: size * 0.28}}>{text.split(' ').map((w, i) => {
     const p = spring({frame: f - delay - i * 4, fps, config: T.spring});
-    return <span key={i} style={{fontFamily: font, fontSize: size, color, fontStyle: italic ? 'italic' : 'normal', opacity: p, transform: `translateY(${(1 - p) * 40}px) scale(${0.9 + p * 0.1})`, filter: `blur(${(1 - p) * 8}px)`, textShadow: '0 4px 30px rgba(0,0,0,0.5)', lineHeight: 1.1}}>{w}</span>;
+    return <span key={i} style={{fontFamily: font, fontSize: size, color, fontStyle: italic ? 'italic' : 'normal', opacity: p, transform: `translateY(${(1 - p) * 40}px) scale(${0.9 + p * 0.1})`, filter: `blur(${(1 - p) * 8}px)`, textShadow: color === '#1E2A55' || color === '#8A5A12' ? '0 2px 24px rgba(255,255,255,0.9)' : '0 4px 30px rgba(0,0,0,0.5)', lineHeight: 1.1}}>{w}</span>;
   })}</div>;
 };
 
@@ -62,21 +62,21 @@ const Caption: React.FC<{top: string; bottom: string}> = ({top, bottom}) => (
 
 export const Memories: React.FC = () => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
-  const S = fps * 4; // 120 frames per scene
+  const S = fps * 3.5; // scene length
   const endP = spring({frame: f - 3 * S, fps, config: T.spring});
   return <AbsoluteFill style={{background: T.night}}>
     <style>{fontCss}</style>
     <BgMesh />
-    <Sequence durationInFrames={S}><Scene dur={S}><KenBurns src={staticFile('foto1.jpg')} dur={S} /><Grade /><Caption top="Noi due" bottom="ogni momento, insieme" /></Scene></Sequence>
-    <Sequence from={S} durationInFrames={S}><Scene dur={S}><AbsoluteFill><OffthreadVideo src={staticFile('clip.mp4')} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} /></AbsoluteFill><Grade /><Caption top="Le nostre risate" bottom="le facce buffe, i baci rubati" /></Scene></Sequence>
-    <Sequence from={2 * S} durationInFrames={S}><Scene dur={S}><KenBurns src={staticFile('foto2.jpg')} dur={S} dir={-1} /><Grade /><Caption top="Ogni viaggio" bottom="più bello perché ci sei tu" /></Scene></Sequence>
+    <Sequence durationInFrames={S}><Scene dur={S}><KenBurns src={staticFile('gal1.jpg')} dur={S} /><Grade /><Caption top="Noi due" bottom="ogni momento, insieme" /></Scene></Sequence>
+    <Sequence from={S} durationInFrames={S}><Scene dur={S}><KenBurns src={staticFile('gal3.jpg')} dur={S} dir={-1} /><Grade /><Caption top="Il nostro mare" bottom="e tutte le risate" /></Scene></Sequence>
+    <Sequence from={2 * S} durationInFrames={S}><Scene dur={S}><KenBurns src={staticFile('gal2.jpg')} dur={S} /><Grade /><Caption top="Passo dopo passo" bottom="più bello perché ci sei tu" /></Scene></Sequence>
     <Sequence from={3 * S}>
       <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', opacity: endP}}>
         <Snow />
-        <Words text="Prossima fermata..." size={52} font={T.serif} color={T.gold} delay={6} italic />
-        <div style={{height: 24}} />
-        <Words text="Islanda" size={220} font={T.script} color={T.cream} delay={18} />
-        <div style={{marginTop: 30, width: interpolate(f - 3 * S, [30, 70], [0, 420], {...c, easing: T.ease}), height: 2, background: `linear-gradient(90deg, transparent, ${T.aurora}, transparent)`}} />
+        <Words text="E il meglio" size={64} font={T.script} color="#8A5A12" delay={6} />
+        <div style={{height: 14}} />
+        <Words text="deve ancora venire" size={110} font={T.script} color="#1E2A55" delay={18} />
+        <div style={{marginTop: 30, width: interpolate(f - 3 * S, [30, 70], [0, 420], {...c, easing: T.ease}), height: 2, background: 'linear-gradient(90deg, transparent, #10A57B, transparent)'}} />
       </AbsoluteFill>
     </Sequence>
     <Vignette /><Grain />
