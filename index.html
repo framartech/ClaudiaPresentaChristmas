@@ -22,7 +22,7 @@
   --ease-out:cubic-bezier(.22,1,.36,1); --ease-in-out:cubic-bezier(.65,0,.35,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
+html{scroll-behavior:auto}
 body{background:#D4E5F8;color:var(--text);font-family:var(--serif);font-size:18px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body.locked{overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -94,14 +94,16 @@ section{min-height:100svh;padding:clamp(64px,10vh,120px) clamp(20px,5vw,64px);di
 .cv-btn svg{animation:bob 1.8s ease-in-out infinite}
 @media (min-aspect-ratio:11/10){#cover{flex-direction:row}.cv-photo{flex:0 0 46%;height:100svh;border-radius:0 36px 36px 0}.cv-text{flex:1;max-width:none;padding:24px 48px}.cv-text h1{font-size:clamp(80px,9vw,150px)}.cv-sub{font-size:clamp(20px,1.8vw,26px)}}
 @keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-#regalo{display:none}
-#regalo.show{display:flex}
+#regalo,#lettera{display:none}
+#regalo.show,#lettera.show{display:flex}
+#cover.gone{display:none}
 
 
 /* ---------- story ---------- */
 .story{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;padding:max(10px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));overflow:hidden;
-  background:radial-gradient(120% 70% at 50% 0%,#F7FBFF,#DCEBFA 55%,#C4DAF2);opacity:0;pointer-events:none;transition:opacity .6s var(--ease-out)}
-.story.on{opacity:1;pointer-events:auto}
+  background:radial-gradient(120% 70% at 50% 0%,#F7FBFF,#DCEBFA 55%,#C4DAF2);opacity:0;pointer-events:none;visibility:hidden;transition:opacity .6s var(--ease-out),visibility 0s .6s}
+.story.on{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .6s var(--ease-out),visibility 0s}
+.story:not(.on) *{pointer-events:none!important}
 .story-bg,.story-veil{position:absolute;inset:0;pointer-events:none}
 .story-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(7px) saturate(1.1);opacity:0;transform:scale(1.06);transition:opacity 1.4s var(--ease-out),transform 9s ease-out}
 .story-bg img.on{opacity:.5;transform:scale(1.12)}
@@ -537,8 +539,8 @@ footer{position:relative;z-index:1;text-align:center;padding:40px 20px 60px;colo
   $('#nextSlide').addEventListener('click', () => {
     if (cur < slides.length-1) return show(cur+1);
     closeStory();
-    const g = $('#regalo'); g.classList.add('show');
-    requestAnimationFrame(() => g.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}));
+    $('#lettera').classList.remove('show');
+    const g = $('#regalo'); g.classList.add('show'); scrollTo(0, 0);
     setTimeout(() => { burst(W*.25, H*.45, 140); burst(W*.75, H*.45, 140); }, 900);
     setTimeout(() => burst(W*.5, H*.3, 180), 1700);
   });
@@ -548,8 +550,11 @@ footer{position:relative;z-index:1;text-align:center;padding:40px 20px 60px;colo
   st.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
   st.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 50) dx < 0 ? $('#nextSlide').click() : show(cur-1); }, {passive:true});
   $('#again').addEventListener('click', () => {
-    scrollTo({top:0, behavior: reduce?'auto':'smooth'});
-    setTimeout(() => { $('#regalo').classList.remove('show'); }, reduce?0:900);
+    $('#regalo').classList.remove('show'); $('#lettera').classList.remove('show'); $('#cover').classList.remove('gone'); scrollTo(0, 0);
+  });
+  $('#cue').addEventListener('click', e => {
+    e.preventDefault();
+    $('#cover').classList.add('gone'); $('#lettera').classList.add('show'); scrollTo(0, 0);
   });
 })();
 </script>
