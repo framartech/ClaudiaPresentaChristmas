@@ -41,7 +41,7 @@ const Words: React.FC<{text: string; size: number; font: string; color: string; 
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
   return <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: size * 0.28}}>{text.split(' ').map((w, i) => {
     const p = spring({frame: f - delay - i * 4, fps, config: T.spring});
-    return <span key={i} style={{fontFamily: font, fontSize: size, color, fontStyle: italic ? 'italic' : 'normal', opacity: p, transform: `translateY(${(1 - p) * 40}px) scale(${0.9 + p * 0.1})`, filter: `blur(${(1 - p) * 8}px)`, textShadow: color === '#1E2A55' || color === '#8A5A12' ? '0 2px 24px rgba(255,255,255,0.9)' : '0 4px 30px rgba(0,0,0,0.5)', lineHeight: 1.1}}>{w}</span>;
+    return <span key={i} style={{fontFamily: font, fontSize: size, color, fontStyle: italic ? 'italic' : 'normal', opacity: p, transform: `translateY(${(1 - p) * 40}px) scale(${0.9 + p * 0.1})`, filter: `blur(${(1 - p) * 8}px)`, textShadow: color === '#1E2A55' || color === '#6B4300' ? '0 2px 24px rgba(255,255,255,0.9)' : '0 4px 30px rgba(0,0,0,0.5)', lineHeight: 1.1}}>{w}</span>;
   })}</div>;
 };
 
@@ -73,7 +73,7 @@ export const Memories: React.FC = () => {
     <Sequence from={3 * S}>
       <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', opacity: endP}}>
         <Snow />
-        <Words text="E il meglio" size={64} font={T.script} color="#8A5A12" delay={6} />
+        <Words text="E il meglio" size={64} font={T.script} color="#6B4300" delay={6} />
         <div style={{height: 14}} />
         <Words text="deve ancora venire" size={110} font={T.script} color="#1E2A55" delay={18} />
         <div style={{marginTop: 30, width: interpolate(f - 3 * S, [30, 70], [0, 420], {...c, easing: T.ease}), height: 2, background: 'linear-gradient(90deg, transparent, #10A57B, transparent)'}} />
